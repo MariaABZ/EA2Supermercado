@@ -1,0 +1,32 @@
+package supermercado;
+
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * @author María Alejandra
+ */
+public class Cliente {
+    private String nombre;
+    private List<Producto> productos;
+
+    public Cliente(String nombre) {
+        this.nombre = nombre;
+        this.productos = new ArrayList<>();
+    }
+
+    public void agregarProducto(Producto producto) {
+        productos.add(producto);
+    }
+
+    public String getNombre() { return nombre; }
+    public List<Producto> getProductos() { return productos; }
+
+    public double calcularTotal() {
+        double total = 0;
+        for (Producto p : productos) {
+            total += p.getPrecio();
+        }
+        return total;
+    }
+}
